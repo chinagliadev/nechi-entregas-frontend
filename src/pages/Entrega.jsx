@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react"
-import { BoxIcon, ImageOff, PackageCheck, Pencil, X } from "lucide-react"
+import { BoxIcon, ImageOff, Loader2, PackageCheck, Pencil, X } from "lucide-react"
 import Header from "../components/Header"
 import Menu from "../components/Menu"
 import SessaoMenu from "../components/SessaoMenu"
@@ -42,6 +42,7 @@ export default function Entrega() {
   const [pagina, setPagina] = useState(0)
   const [totalPaginas, setTotalPaginas] = useState(0)
   const [carregando, setCarregando] = useState(false)
+  const [retirando, setRetirando] = useState(false)
 
   const navigate = useNavigate()
 
@@ -125,6 +126,7 @@ export default function Entrega() {
   const handleRetiradaEntrega = async (moradorId) => {
     if (!entregaSelecionada?.id || entregaSelecionada.id <= 0) return
 
+    setRetirando(true)
     try {
       await retirarEntrega(entregaSelecionada.id, moradorId)
 
@@ -133,6 +135,8 @@ export default function Entrega() {
       await fetchData()
     } catch (error) {
       notificacaoToast("Ops houve um erro ao registrar a retirada da entrega", FEEDBACK_CODE.ERROR)
+    } finally {
+      setRetirando(false)
     }
   }
 
@@ -202,7 +206,7 @@ export default function Entrega() {
                   <button
                     type="button"
                     aria-label="Registrar retirada"
-                    className="flex items-center gap-1 bg-neutral-700 text-white text-sm p-2 rounded-md cursor-pointer hover:bg-neutral-600 transition-colors"
+                    className="flex items-center gap-1 bg-blue-700 text-white text-sm p-2 rounded-md cursor-pointer hover:bg-blue-600 transition-colors"
                     onClick={() => abrirModal(entrega)}
                     title="Retirada"
                   >
@@ -220,6 +224,7 @@ export default function Entrega() {
         onClose={fecharModal}
         onConfirm={handleRetiradaEntrega}
         nome={entregaSelecionada?.destinatario}
+        carregando={retirando}
       />
 
       {fotoAberta && (

@@ -1,6 +1,6 @@
 
 import React, { useEffect, useState } from "react"
-import { PackageCheck, X, Check, ChevronDown } from "lucide-react"
+import { PackageCheck, X, Check, ChevronDown, Loader2 } from "lucide-react"
 import {
   Combobox,
   ComboboxButton,
@@ -24,8 +24,10 @@ export default function ModalRetiradaEntrega({
   onClose,
   onConfirm,
   nome,
+  carregando = false,
 }) {
   const [moradores, setMoradores] = useState([])
+  const [buscando, setBuscando] = useState(false)
   const [pesquisa, setPesquisa] = useState("")
   const [moradorSelecionado, setMoradorSelecionado] = useState(null)
   const [erro, setErro] = useState("")
@@ -36,6 +38,7 @@ export default function ModalRetiradaEntrega({
     let ativo = true
 
     const carregar = async () => {
+      setBuscando(true)
       try {
         const data = await buscarMorador(pesquisa)
 
@@ -44,6 +47,8 @@ export default function ModalRetiradaEntrega({
         }
       } catch (error) {
         console.log(error)
+      } finally {
+        if (ativo) setBuscando(false)
       }
     }
 
@@ -66,7 +71,8 @@ export default function ModalRetiradaEntrega({
   if (!open) return null
 
   const confirmar = () => {
-    if (!moradorSelecionado) {
+    if (carregando || !moradorSelecionado) {
+      if (carregando) return
       setErro("Selecione o morador que retirou a entrega")
       return
     }
@@ -152,6 +158,12 @@ export default function ModalRetiradaEntrega({
                 anchor="bottom"
                 className="w-(--input-width) rounded-md border border-gray-300 bg-white p-1 shadow-md empty:invisible z-60"
               >
+                {buscando && (
+                  <div className="flex items-center gap-2 px-3 py-2 text-sm text-gray-500">
+                    <Loader2 size={14} className="animate-spin" />
+                    Buscando moradores...
+                  </div>
+                )}
                 {moradores.map((morador) => (
                   <ComboboxOption
                     key={morador.id}
@@ -199,7 +211,8 @@ export default function ModalRetiradaEntrega({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-md border border-gray-300 text-xs text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
+            disabled={carregando}
+            className="p-2 rounded-md border border-gray-300 text-xs text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
           >
             Cancelar
           </button>
@@ -207,9 +220,11 @@ export default function ModalRetiradaEntrega({
           <button
             type="button"
             onClick={confirmar}
-            className="p-2 rounded-md bg-neutral-900 text-white text-xs hover:bg-neutral-700 transition-colors cursor-pointer"
+            disabled={carregando}
+            className="inline-flex items-center gap-2 p-2 rounded-md bg-neutral-900 text-white text-xs hover:bg-neutral-700 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Salvar Retirada
+            {carregando && <Loader2 size={14} className="animate-spin" />}
+            {carregando ? "Salvando..." : "Salvar Retirada"}
           </button>
         </div>
 

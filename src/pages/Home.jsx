@@ -451,7 +451,7 @@ export default function Home() {
                   </div>
 
                   {movimentacoes && movimentacoes.length > 0 ? (
-                    <ItemGroup className="gap-0 h-72 overflow-y-auto bg-white rounded-md px-2 no-scrollbar">
+                    <ItemGroup className="gap-0 h-72 overflow-y-auto bg-white rounded-md p-3 no-scrollbar">
 
                       {movimentacoes.map((movimentacao, index) => (
                         <Item

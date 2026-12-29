@@ -1,5 +1,6 @@
 
 import React, { useState } from "react"
+import { Loader2 } from "lucide-react"
 import { Link, useNavigate } from "react-router"
 import { useForm } from "react-hook-form"
 import { yupResolver } from "@hookform/resolvers/yup"
@@ -38,7 +39,7 @@ export default function Cadastro() {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm({
     resolver: yupResolver(schema),
     mode: "onTouched",
@@ -137,9 +138,11 @@ export default function Cadastro() {
 
           <button
             type="submit"
-            className="w-full text-xs font-extrabold bg-black text-white py-3 px-2 rounded-md hover:bg-gray-900 transition-colors cursor-pointer"
+            disabled={isSubmitting}
+            className="w-full inline-flex items-center justify-center gap-2 text-xs font-extrabold bg-black text-white py-3 px-2 rounded-md hover:bg-gray-900 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
           >
-            CADASTRAR
+            {isSubmitting && <Loader2 size={14} className="animate-spin" />}
+            {isSubmitting ? "CADASTRANDO..." : "CADASTRAR"}
           </button>
 
           {error && (

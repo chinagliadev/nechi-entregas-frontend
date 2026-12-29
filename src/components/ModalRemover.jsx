@@ -1,11 +1,12 @@
 import React from "react";
-import { Trash, X } from "lucide-react";
+import { Loader2, Trash, X } from "lucide-react";
 
 export default function ModalRemover({
   open,
   onClose,
   onConfirm,
   nome,
+  carregando = false,
 }) {
   if (!open) return null;
 
@@ -27,7 +28,8 @@ export default function ModalRemover({
           <button
             type="button"
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-700 cursor-pointer"
+            disabled={carregando}
+            className="text-gray-400 hover:text-gray-700 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
           >
             <X size={20} />
           </button>
@@ -54,7 +56,8 @@ export default function ModalRemover({
           <button
             type="button"
             onClick={onClose}
-            className=" p-2 rounded-md border border-gray-300 text-xs text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
+            disabled={carregando}
+            className=" p-2 rounded-md border border-gray-300 text-xs text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
           >
             Cancelar
           </button>
@@ -62,9 +65,11 @@ export default function ModalRemover({
           <button
             type="button"
             onClick={onConfirm}
-            className="p-2 rounded-md bg-red-800 text-white text-xs hover:bg-red-700 transition-colors disabled:opacity-50 cursor-pointer "
+            disabled={carregando}
+            className="inline-flex items-center gap-2 p-2 rounded-md bg-red-800 text-white text-xs hover:bg-red-700 transition-colors disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
           >
-            Remover morador
+            {carregando && <Loader2 size={14} className="animate-spin" />}
+            {carregando ? "Removendo..." : "Remover morador"}
           </button>
         </div>
 

@@ -2,7 +2,7 @@
 import React, { useEffect } from "react"
 import Header from "../../components/Header"
 import Logotipo from "../../components/Logotipo"
-import { CornerDownLeft } from "lucide-react"
+import { CornerDownLeft, Loader2 } from "lucide-react"
 import { Link, useNavigate, useParams } from "react-router"
 import { InputMask } from "@react-input/mask"
 import * as yup from "yup"
@@ -56,7 +56,7 @@ export default function MoradoresForm() {
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm({
     resolver: yupResolver(schema),
     mode: "onTouched",
@@ -72,6 +72,7 @@ export default function MoradoresForm() {
   const navigate = useNavigate()
   const { id } = useParams()
   const isEditar = Boolean(id)
+  const [carregandoMorador, setCarregandoMorador] = React.useState(isEditar)
 
   useEffect(() => {
     if (!isEditar) return
@@ -89,6 +90,8 @@ export default function MoradoresForm() {
         })
       } catch (error) {
         notificacaoToast("Erro ao buscar o morador", FEEDBACK_CODE.ERROR)
+      } finally {
+        setCarregandoMorador(false)
       }
     }
 
@@ -247,9 +250,19 @@ export default function MoradoresForm() {
 
           <button
             type="submit"
-            className="w-full text-xs font-extrabold text-white p-2 rounded-md transition-colors cursor-pointer mt-2 bg-neutral-900 hover:bg-neutral-700"
+            disabled={isSubmitting || carregandoMorador}
+            className="w-full inline-flex items-center justify-center gap-2 text-xs font-extrabold text-white p-2 rounded-md transition-colors cursor-pointer mt-2 bg-neutral-900 hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isEditar ? "EDITAR" : "CADASTRAR"}
+            {(isSubmitting || carregandoMorador) && (
+              <Loader2 size={14} className="animate-spin" />
+            )}
+            {carregandoMorador
+              ? "CARREGANDO..."
+              : isSubmitting
+                ? "SALVANDO..."
+                : isEditar
+                  ? "EDITAR"
+                  : "CADASTRAR"}
           </button>
         </form>
       </main>

@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react"
 import Header from "../components/Header"
 import { Link, useParams } from "react-router"
-import { CornerDownLeft, Search } from "lucide-react"
+import { CornerDownLeft, Loader2, Search } from "lucide-react"
 import Logotipo from "../components/Logotipo"
 import StatusBadge from "../components/StatusBadge"
 import { buscarEntregaPorMorador } from "../service/MoradorService"
@@ -26,11 +26,13 @@ export default function EntregasMorador() {
   const [morador, setMorador] = useState(null)
   const [termo, setTermo] = useState("")
   const [pesquisa, setPesquisa] = useState("")
+  const [carregando, setCarregando] = useState(false)
 
   useEffect(() => {
     let ativo = true
 
     const carregar = async () => {
+      setCarregando(true)
       try {
         const data = await buscarEntregaPorMorador(id, pesquisa)
 
@@ -47,6 +49,8 @@ export default function EntregasMorador() {
         )
 
         console.error(error)
+      } finally {
+        if (ativo) setCarregando(false)
       }
     }
 
@@ -57,9 +61,12 @@ export default function EntregasMorador() {
     }
   }, [id, pesquisa])
 
-  const pesquisar = () => setPesquisa(termo.trim())
+  const pesquisar = () => {
+    if (!carregando) setPesquisa(termo.trim())
+  }
 
   const limpar = () => {
+    if (carregando) return
     setTermo("")
     setPesquisa("")
   }
@@ -132,12 +139,17 @@ export default function EntregasMorador() {
                 <button
                   type="button"
                   onClick={pesquisar}
+                  disabled={carregando}
                   aria-label="Pesquisar entregas"
                   title="Pesquisar"
-                  className="w-full sm:w-auto shrink-0 flex items-center justify-center gap-2 bg-neutral-900 hover:bg-neutral-700 text-white font-bold text-sm px-4 py-2 rounded-md transition-colors cursor-pointer"
+                  className="w-full sm:w-auto shrink-0 flex items-center justify-center gap-2 bg-neutral-900 hover:bg-neutral-700 text-white font-bold text-sm px-4 py-2 rounded-md transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  <Search size={16} />
-                  Buscar
+                  {carregando ? (
+                    <Loader2 size={16} className="animate-spin" />
+                  ) : (
+                    <Search size={16} />
+                  )}
+                  {carregando ? "Buscando..." : "Buscar"}
                 </button>
               </div>
 
@@ -145,9 +157,10 @@ export default function EntregasMorador() {
                 <button
                   type="button"
                   onClick={limpar}
-                  className="self-start text-sm text-gray-600 hover:underline cursor-pointer"
+                  disabled={carregando}
+                  className="self-start text-sm text-gray-600 hover:underline cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  Limpar filtro
+                  {carregando ? "Buscando..." : "Limpar filtro"}
                 </button>
               )}
             </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react"
-import { Pencil, Trash, Truck, UserGroup } from "lucide-react"
+import { Loader2, Pencil, Trash, Truck, UserGroup } from "lucide-react"
 import Header from "../components/Header"
 import Menu from "../components/Menu"
 import SessaoMenu from "../components/SessaoMenu"
@@ -31,10 +31,13 @@ export default function Moradores() {
   const [filtros, setFiltros] = useState({ pesquisa: "", bloco: "", apartamento: "" });
   const [pagina, setPagina] = useState(0);
   const [totalPaginas, setTotalPaginas] = useState(0);
+  const [carregando, setCarregando] = useState(false);
+  const [removendo, setRemovendo] = useState(false);
 
   const navigate = useNavigate();
 
   const fetchData = async () => {
+    setCarregando(true);
     try {
       const data = await buscarMorador({ ...filtros, page: pagina });
       const moradoresFormatados = data.content.map((morador) => ({
@@ -50,6 +53,8 @@ export default function Moradores() {
       setTotalPaginas(data.totalPages);
     } catch (error) {
       notificacaoToast("Ops houve um erro ao consultar os moradores", FEEDBACK_CODE.ERROR);
+    } finally {
+      setCarregando(false);
     }
   };
 
@@ -67,6 +72,7 @@ export default function Moradores() {
       return;
     }
 
+    setRemovendo(true);
     try {
       await remover(moradorSelecionado.id);
       const nome = moradorSelecionado?.nome;
@@ -76,10 +82,12 @@ export default function Moradores() {
         FEEDBACK_CODE.SUCCESS
       );
 
-      fetchData();
+      await fetchData();
       setModalExcluir(false);
     } catch (error) {
       notificacaoToast(error.response?.data, FEEDBACK_CODE.ERROR);
+    } finally {
+      setRemovendo(false);
     }
   }
 
@@ -96,6 +104,7 @@ export default function Moradores() {
             itens={moradores}
             isFilter
             onBuscar={handleBuscar}
+            carregando={carregando}
             paginaAtual={pagina}
             totalPaginas={totalPaginas}
             aoMudarPagina={setPagina}
@@ -145,6 +154,7 @@ export default function Moradores() {
         }}
         onConfirm={handleExcluir}
         nome={moradorSelecionado?.nome}
+        carregando={removendo}
       />
 
     </main>

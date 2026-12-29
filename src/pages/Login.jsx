@@ -1,5 +1,6 @@
 
 import React, { useState } from "react"
+import { Loader2 } from "lucide-react"
 import { Link, useNavigate } from "react-router"
 import { useForm } from "react-hook-form"
 import { yupResolver } from "@hookform/resolvers/yup"
@@ -32,7 +33,7 @@ export default function Login() {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm({
     resolver: yupResolver(schema),
     mode: "onTouched",
@@ -109,9 +110,11 @@ export default function Login() {
 
           <button
             type="submit"
-            className="w-full text-xs font-extrabold bg-black text-white py-3 px-2 rounded-md hover:bg-gray-900 transition-colors cursor-pointer"
+            disabled={isSubmitting}
+            className="w-full inline-flex items-center justify-center gap-2 text-xs font-extrabold bg-black text-white py-3 px-2 rounded-md hover:bg-gray-900 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
           >
-            ENTRAR
+            {isSubmitting && <Loader2 size={14} className="animate-spin" />}
+            {isSubmitting ? "ENTRANDO..." : "ENTRAR"}
           </button>
 
           {erro && (

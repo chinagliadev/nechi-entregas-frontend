@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from "react"
 import Header from "../../components/Header"
 import Logotipo from "../../components/Logotipo"
-import { CornerDownLeft, Check, ChevronDown, X, ImagePlus } from "lucide-react"
+import { CornerDownLeft, Check, ChevronDown, X, ImagePlus, Loader2 } from "lucide-react"
 import { Link, useNavigate, useParams } from "react-router"
 import * as yup from "yup"
 import { useForm } from "react-hook-form"
@@ -81,7 +81,7 @@ export default function EntregaForm() {
     handleSubmit,
     reset,
     setValue,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm({
     resolver: yupResolver(schema),
     mode: "onTouched",
@@ -92,6 +92,10 @@ export default function EntregaForm() {
     },
   })
 
+  const navigate = useNavigate()
+  const { id } = useParams()
+  const isEditar = Boolean(id)
+
   const [moradores, setMoradores] = useState([])
   const [pesquisa, setPesquisa] = useState("")
   const [moradorSelecionado, setMoradorSelecionado] = useState(null)
@@ -99,11 +103,9 @@ export default function EntregaForm() {
   const [previewFoto, setPreviewFoto] = useState(null)
   const [fotoAtual, setFotoAtual] = useState(null)
   const [arrastando, setArrastando] = useState(false)
+  const [carregandoEntrega, setCarregandoEntrega] = useState(isEditar)
 
   const inputFotoRef = useRef(null)
-  const navigate = useNavigate()
-  const { id } = useParams()
-  const isEditar = Boolean(id)
 
   const fetchDataMorador = async () => {
     try {
@@ -111,6 +113,8 @@ export default function EntregaForm() {
       setMoradores(data?.content ?? [])
     } catch (error) {
       console.log(error)
+    } finally {
+      setCarregandoEntrega(false)
     }
   }
 
@@ -471,9 +475,19 @@ export default function EntregaForm() {
 
           <button
             type="submit"
-            className="w-full text-xs font-extrabold text-white p-2 rounded-md transition-colors cursor-pointer mt-2 bg-neutral-900 hover:bg-neutral-700"
+            disabled={isSubmitting || carregandoEntrega}
+            className="w-full inline-flex items-center justify-center gap-2 text-xs font-extrabold text-white p-2 rounded-md transition-colors cursor-pointer mt-2 bg-neutral-900 hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isEditar ? "EDITAR" : "CADASTRAR"}
+            {(isSubmitting || carregandoEntrega) && (
+              <Loader2 size={14} className="animate-spin" />
+            )}
+            {carregandoEntrega
+              ? "CARREGANDO..."
+              : isSubmitting
+                ? "SALVANDO..."
+                : isEditar
+                  ? "EDITAR"
+                  : "CADASTRAR"}
           </button>
         </form>
       </main>

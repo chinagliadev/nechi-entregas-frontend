@@ -187,8 +187,12 @@ export default function FiltroTabela({
         disabled={ocupado}
         className={`${CLASSE_BOTAO} border-gray-300 text-gray-700 hover:bg-gray-100`}
       >
-        <X size={16} />
-        Limpar
+        {carregando ? (
+          <Loader2 size={16} className="animate-spin" />
+        ) : (
+          <X size={16} />
+        )}
+        {carregando ? "Buscando..." : "Limpar"}
       </Button>
 
       {onExportar && (
@@ -196,7 +200,7 @@ export default function FiltroTabela({
           type="button"
           onClick={exportar}
           disabled={ocupado}
-          className={`${CLASSE_BOTAO} bg-neutral-700 text-white hover:bg-neutral-600`}
+          className={`${CLASSE_BOTAO} bg-green-700 text-white hover:bg-neutral-600`}
         >
           {exportando ? (
             <Loader2 size={16} className="animate-spin" />
