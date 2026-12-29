@@ -1,107 +1,206 @@
-# Nechi — Controle de Entregas para Condomínios
+# Nechi - Controle de Entregas para Condomínios
 
-Aplicação web para organizar o recebimento e o acompanhamento de encomendas em condomínios. A equipe pode manter os cadastros de moradores, registrar entregas e acompanhar as retiradas.
+Interface web do projeto Nechi para organizar o recebimento e o acompanhamento de encomendas em condomínios. A aplicação permite registrar entregas, acompanhar retiradas, gerenciar moradores e exportar relatórios de forma centralizada.
 
-> **Contexto do projeto:** PortaBox é um projeto pessoal desenvolvido para estudo. Nechi é uma empresa fictícia criada como contexto e identidade visual do produto; não representa uma empresa ou cliente real.
+> **Projeto pessoal finalizado:** Nechi é uma empresa fictícia criada como contexto e identidade visual. O projeto não representa uma empresa ou cliente real.
 
-> As capturas de tela abaixo usam dados demonstrativos, sem informações reais de moradores.
+> As capturas abaixo usam dados demonstrativos. Nenhuma informação real de morador é exibida.
 
 ## Funcionalidades
 
-- Cadastro e autenticação de usuários.
-- Dashboard com indicadores, movimentações recentes e entregas aguardando retirada.
-- Cadastro, consulta, edição e retirada de encomendas.
-- Pesquisa e filtros por destinatário, bloco, apartamento, período e status.
-- Exportação de entregas para Excel.
-- Cadastro, edição, pesquisa e remoção lógica de moradores.
-- Histórico de encomendas por morador.
+### Entregas
+
+- Cadastrar uma entrega informando o morador, a plataforma, uma descrição e uma foto opcional.
+- Consultar entregas em uma tabela paginada.
+- Editar uma entrega enquanto ela estiver aguardando retirada.
+- Visualizar a foto da entrega em tamanho ampliado.
+- Registrar a retirada escolhendo o morador que recebeu a encomenda.
+- Consultar por nome, CPF, bloco, apartamento, status e período.
+- Exportar os resultados filtrados para uma planilha Excel.
+
+### Moradores
+
+- Cadastrar, consultar, editar e remover moradores por meio de remoção lógica.
+- Filtrar moradores por nome, CPF, bloco e apartamento.
+- Consultar todas as entregas de um morador específico.
+- Pesquisar o histórico por descrição, plataforma ou pessoa que recebeu.
+- Identificar na tela do histórico o status de cada entrega e a pessoa que realizou a retirada.
+
+### Dashboard
+
+- Acompanhar encomendas pendentes e recebidas no dia.
+- Consultar entregas entregues no dia.
+- Identificar entregas paradas há mais de três dias.
+- Visualizar a evolução das entregas recebidas nos últimos dias.
+- Consultar a distribuição das encomendas por plataforma.
+- Acompanhar as últimas movimentações e a lista das entregas aguardando retirada há mais tempo.
+
+### Usuários e sessão
+
+- Criar uma conta.
+- Entrar com e-mail e senha.
+- Consultar os dados do usuário autenticado.
+- Encerrar a sessão.
+- Manter as rotas internas protegidas no frontend.
 
 ## Telas do sistema
 
 ### Login
 
-O acesso ao sistema é feito com e-mail e senha.
+Permite que o usuário da portaria entre com e-mail e senha.
 
 ![Tela de login](docs/screenshots/login.png)
 
 ### Cadastro de usuário
 
-Novos usuários podem criar uma conta para gerenciar as encomendas do condomínio.
+Permite criar uma conta para acessar o sistema.
 
-![Cadastro de usuário](docs/screenshots/cadastro-usuario.png)
+![Tela de cadastro de usuário](docs/screenshots/cadastro-usuario.png)
 
 ### Dashboard
 
-A tela inicial reúne indicadores do dia, evolução das entregas, distribuição por plataforma, movimentações recentes e encomendas paradas há mais tempo.
+Apresenta os principais indicadores, gráficos, movimentações recentes e entregas paradas há mais tempo.
 
-![Dashboard do PortaBox](docs/screenshots/dashboard.png)
+![Dashboard](docs/screenshots/dashboard.png)
 
-### Entregas
+### Consulta de entregas
 
-A listagem permite consultar status, destinatário, plataforma, datas de recebimento e retirada. Também oferece filtros e exportação para Excel.
+Lista as entregas com foto, destinatário, plataforma, descrição, recebimento, status e dados da retirada. Também disponibiliza filtros por período e status e a exportação para Excel.
 
-![Lista de entregas](docs/screenshots/entregas.png)
+![Tela de consultas de entregas](docs/screenshots/entregas.png)
 
-#### Cadastrar e editar entrega
+### Cadastro de entrega
 
-O formulário permite selecionar o morador, informar a plataforma e a descrição da encomenda, além de anexar uma foto.
+Permite selecionar o morador destinatário, informar a plataforma e a descrição e enviar uma foto.
 
-![Cadastro de entrega](docs/screenshots/cadastro-entrega.png)
+![Tela de cadastro de entrega](docs/screenshots/cadastro-entrega.png)
 
-![Edição de entrega](docs/screenshots/editar-entrega.png)
+### Edição de entrega
 
-#### Registrar retirada
+Permite alterar o morador, a plataforma, a descrição e a foto de uma entrega que ainda aguarda retirada.
 
-Antes de concluir a retirada, a equipe informa qual morador recebeu a encomenda.
+![Tela de edição de entrega](docs/screenshots/editar-entrega.png)
 
-![Confirmação da retirada de uma entrega](docs/screenshots/modal-retirada.png)
+### Registro de retirada
 
-### Moradores
+Permite identificar o morador que está retirando a encomenda. Após a confirmação, a entrega passa a aparecer como entregue.
 
-A listagem reúne os dados de contato e a unidade dos moradores. Os dados de CPF são apresentados com parte dos dígitos ocultos.
+![Modal de registro de retirada](docs/screenshots/modal-retirada.png)
 
-![Lista de moradores](docs/screenshots/moradores.png)
+### Consulta de moradores
 
-#### Cadastrar e editar morador
+Exibe moradores paginados com nome, CPF, telefone, bloco e apartamento. Cada registro oferece ações para editar, remover e consultar suas entregas.
 
-O cadastro reúne nome, CPF, telefone, bloco e apartamento.
+![Tela de consulta de moradores](docs/screenshots/moradores.png)
 
-![Cadastro de morador](docs/screenshots/cadastro-morador.png)
+### Cadastro e edição de morador
 
-![Edição de morador](docs/screenshots/editar-morador.png)
+Os formulários permitem informar nome, CPF, telefone, bloco e apartamento.
 
-#### Remover morador
+![Tela de cadastro de morador](docs/screenshots/cadastro-morador.png)
 
-A remoção é lógica e exige confirmação antes de ser realizada.
+![Tela de edição de morador](docs/screenshots/editar-morador.png)
 
-![Confirmação para remover morador](docs/screenshots/confirmacao-remocao.png)
+### Confirmação de remoção
 
-#### Histórico de entregas
+Antes da remoção lógica de um morador, o sistema solicita confirmação do usuário.
 
-O histórico mostra as encomendas associadas ao morador e seus status.
+![Modal de confirmação de remoção](docs/screenshots/confirmacao-remocao.png)
 
-![Histórico de entregas do morador](docs/screenshots/historico-morador.png)
+### Entregas de um morador
+
+A partir da lista de moradores, o usuário pode abrir o histórico completo de um morador específico. A tela mostra a unidade, permite pesquisar entregas por texto e apresenta status, data de chegada e, quando houver, os dados da retirada.
+
+![Histórico de entregas de um morador](docs/screenshots/historico-morador.png)
 
 ## Tecnologias
 
 - React
 - Vite
+- JavaScript
 - Tailwind CSS
 - Axios
+- React Router
+- React Hook Form e Yup
+- Recharts
+- Headless UI
+- Lucide React
 
-## Executar localmente
+## Integração com a API
 
-Pré-requisitos: Node.js, npm e a API backend disponível em `http://localhost:8081`.
+O frontend espera uma API REST disponível em `http://localhost:8081`. O endereço base é configurado em `src/service/ApiAxios.jsx` e as chamadas são feitas com credenciais habilitadas para envio e recebimento do cookie JWT.
+
+Principais integrações:
+
+- `/auth`
+- `/morador`
+- `/entrega`
+- `/relatorio`
+
+## Exportação de entregas
+
+A tela de entregas pode baixar uma planilha Excel com os registros correspondentes aos filtros aplicados. Os filtros considerados são pesquisa, bloco, apartamento, status e período.
+
+## Execução local
+
+### Requisitos
+
+- Node.js
+- npm
+- API backend em execução
+
+### Instalação
 
 ```bash
 npm install
+```
+
+### Desenvolvimento
+
+```bash
 npm run dev
 ```
 
-Para gerar a versão de produção:
+A aplicação será disponibilizada pelo Vite no endereço exibido no terminal, normalmente `http://localhost:5173`.
+
+### Build de produção
+
+```bash
+npm run build
+npm run preview
+```
+
+Para executar o build sem levantar o preview:
 
 ```bash
 npm run build
 ```
 
-O endereço da API está configurado em `src/service/ApiAxios.jsx`.
+## Variáveis e configuração
+
+Confira o arquivo `src/service/ApiAxios.jsx` para ajustar a URL da API:
+
+```javascript
+const api = axios.create({
+  baseURL: "http://localhost:8081",
+  withCredentials: true,
+})
+```
+
+Em um ambiente publicado, substitua a URL local pela URL da API de produção.
+
+## Estrutura resumida
+
+```text
+src/
+├── components/       Componentes reutilizáveis
+├── pages/            Telas e formulários
+├── service/          Serviços e contexto de autenticação
+├── utils/            Mascaras e validações
+└── assets/           Imagens e fontes
+```
+
+## Repositórios
+
+- [Backend](https://github.com/chinagliadev/nechi-entrega-backend-api)
+- [Frontend](https://github.com/chinagliadev/nechi-entregas-frontend)
