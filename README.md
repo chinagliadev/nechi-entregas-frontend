@@ -2,7 +2,7 @@
 
 Aplicação web para organizar o recebimento e o acompanhamento de encomendas em condomínios. A equipe pode manter os cadastros de moradores, registrar entregas e acompanhar as retiradas.
 
-> **Contexto do projeto:** PortaBox é um projeto pessoal desenvolvido para estudo. Nechi é uma empresa fictícia criada como contexto e identidade visual do produto; não representa uma empresa ou cliente real.
+> **Contexto do projeto:**  Nechi — Controle de Entregas para Condomínios é um projeto pessoal desenvolvido para estudo. Nechi é uma empresa fictícia criada como contexto e identidade visual do produto; não representa uma empresa ou cliente real.
 
 > As capturas de tela abaixo usam dados demonstrativos, sem informações reais de moradores.
 
