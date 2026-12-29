@@ -2,7 +2,7 @@
 
 Interface web do projeto Nechi para organizar o recebimento e o acompanhamento de encomendas em condomínios. A aplicação permite registrar entregas, acompanhar retiradas, gerenciar moradores e exportar relatórios de forma centralizada.
 
-> **Projeto pessoal finalizado:** Nechi é uma empresa fictícia criada como contexto e identidade visual. O projeto não representa uma empresa ou cliente real.
+> **Contexto do projeto:** Nechi — Controle de Entregas para Condomínios é um projeto pessoal desenvolvido para estudo. Nechi é uma empresa fictícia criada como contexto e identidade visual do produto; não representa uma empresa ou cliente real.
 
 > As capturas abaixo usam dados demonstrativos. Nenhuma informação real de morador é exibida.
 
